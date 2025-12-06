@@ -1,0 +1,14 @@
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").style.display = "block";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+window.onclick = function (e) {
+  if (e.target.id === "lightbox") {
+    closeLightbox();
+  }
+};

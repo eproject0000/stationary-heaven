@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart — Ryana's Calendars</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+
+:root {
+  --brand: #ff6b6b;      
+  --accent: #4ecdc4;     
+  --muted: #6c757d;
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --dark: #343a40;
+  --gradient: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+  --shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+  padding-top: 90px; 
+}
+
+
+.navbar {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  border-bottom: none;
+}
+.navbar-brand {
+  color: var(--brand) !important;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.nav-link {
+  color: var(--muted) !important;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-link:hover {
+  color: var(--brand) !important;
+}
+
+
+.container.py-5 {
+  max-width: 900px;
+  margin: auto;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cart-table th {
+  background: var(--gradient);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  padding: 1rem;
+}
+.cart-table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+.cart-table tr:last-child td {
+  border-bottom: none;
+}
+.cart-table tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.btn-remove {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-remove:hover {
+  transform: scale(1.1);
+}
+.btn-primary {
+  background: var(--gradient);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow);
+}
+
+
+.qty-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.qty-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.qty-btn:hover {
+  background: var(--brand);
+  transform: scale(1.1);
+}
+.qty-input {
+  width: 50px;
+  text-align: center;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 8px;
+  font-weight: bold;
+  background: white;
+  transition: border-color 0.3s;
+}
+.qty-input:focus {
+  border-color: var(--brand);
+  outline: none;
+}
+
+
+#grandTotal {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+
+.cart-table td.text-muted {
+  font-style: italic;
+  color: var(--muted);
+}
+
+
+@media (max-width: 768px) {
+  .cart-table th, .cart-table td {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+  .btn-primary {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Ryana's Calendars</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <!-- <li class="nav-item"><a class="nav-link" href="index.html#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#pricelist">Price List</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li> -->
+        <!-- Cart icon -->
+        <li class="nav-item ms-3">
+          <a class="nav-link position-relative" href="cart.html" id="cartLink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+              <path d="M0 1a1 1 0 0 1 1-1h1.5a1 1 0 0 1 .98.804L3.89 3H14a1 1 0 0 1 .96 1.273l-1.5 6A1 1 0 0 1 12.5 11H4a1 1 0 0 1-.98-.804L1.61 2H1a1 1 0 0 1-1-1zm3.14 2 1.25 5H12l1.2-4.8L14 3H3.14z"/>
+              <circle cx="6" cy="13" r="1"/>
+              <circle cx="12" cy="13" r="1"/>
+            </svg>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<!-- Cart Section -->
+<div class="container py-5" style="margin-top:100px;">
+  <h2 class="mb-4 text-center" style="color:#5b8def;">Your Shopping Cart</h2>
+  <div class="table-responsive">
+    <table class="table cart-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (PKR)</th>
+          <th>Quantity</th>
+          <th>Total (PKR)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartBody"></tbody>
+    </table>
+  </div>
+  <h4 class="text-end">Grand Total: PKR <span id="grandTotal">0</span></h4>
+  <div class="text-end mt-3">
+    <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+
+<script>
+  // Get cart from localStorage
+  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+  function renderCart(){
+    const tbody = document.getElementById('cartBody');
+    const grandTotalEl = document.getElementById('grandTotal');
+    tbody.innerHTML = '';
+    let grandTotal = 0;
+
+    if(cartItems.length === 0){
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Your cart is empty</td></tr>';
+    }
+
+    cartItems.forEach((item, index) => {
+      const total = item.price * item.quantity;
+      grandTotal += total;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td>${item.quantity}</td>
+        <td>${total}</td>
+        <td><span class="btn-remove" onclick="removeItem(${index})">Remove</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    grandTotalEl.textContent = grandTotal;
+    updateCartBadge();
+  }
+
+  function removeItem(index){
+    cartItems.splice(index, 1);
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    renderCart();
+  }
+
+  function checkout(){
+    if(cartItems.length === 0){
+      alert('Your cart is empty!');
+      return;
+    }
+    alert('Checkout successful! Thank you for your purchase.');
+    cartItems = [];
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    renderCart();
+  }
+
+  function updateCartBadge(){
+    const cartCount = document.getElementById('cartCount');
+    cartCount.textContent = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+  }
+
+  renderCart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
